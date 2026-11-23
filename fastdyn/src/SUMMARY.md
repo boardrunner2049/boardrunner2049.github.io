@@ -1,77 +1,77 @@
-# Summary
+# Trebuchet: end-to-end firmware and translation optimization
 
-[FastDyn](index.md)
+Trebuchet compares firmware optimization, execution through FastDyn, persistence of native translations, and offline cache optimization in one measured pipeline. It is in [FastDyn main at `5f2ed3359486`](https://github.com/boardrunner2049/FastDyn/tree/5f2ed3359486c83cf1767c4bd308af2dd3595d21); its QEMU submodule is pinned to [`957530a637cf`](https://github.com/boardrunner2049/qemu/tree/957530a637cf5e4ca38df4f7aec3f967031bd0e5) and its standalone FirmBOLT submodule to [`6f7a533741b8`](https://github.com/boardrunner2049/firmbolt/tree/6f7a533741b8ec21a1460b20b6fa3faf73bf0e07). A newer upstream submodule HEAD is **not** equivalent to the checked-in gitlink.
 
-# Start here
+```mermaid
+flowchart LR
+    A["Unoptimized firmware"] --> B["FirmBOLT guest rewrite"]
+    B --> C["FastDyn / QEMU"]
+    C --> D["Ordinary warm SuperCache"]
+    D --> E["scopt selected host cache"]
+    E --> F["Checked paired evaluation"]
+```
 
-* [Choose a workflow](getting-started/choose-workflow.md)
-* [Installation](getting-started/installation.md)
-* [Your first experiment](getting-started/first-run.md)
-* [Build a configuration](getting-started/configuration.md)
+## Five comparison arms
 
-# Architecture
+| Arm | Guest image | Emulator | Cached native code |
+| --- | --- | --- | --- |
+| `stock-O0` | Original `-O0` | Stock QEMU | None |
+| `fd-O0` | Original `-O0` | FastDyn | None |
+| `fd-fb` | FirmBOLT output | FastDyn | None |
+| `fd-fb-warm` | FirmBOLT output | FastDyn | Ordinary warm |
+| `fd-fb-scopt` | FirmBOLT output | FastDyn | Selected scopt candidate, or warm fallback |
 
-* [The system model](architecture/system-model.md)
-* [The execution pipeline](architecture/execution-pipeline.md)
-* [Architecture and portability](architecture/portability.md)
-* [FastDyn and its ecosystem](architecture/ecosystem.md)
+Stock QEMU with the optimized guest and FastDyn with the unoptimized guest plus warm cache are additional controls. The driver measures guest-window and whole-process elapsed time separately, checks results from every arm, and rejects an incomplete or invalid campaign instead of dropping failures. Training profiles, held-out cache selection, and final scoring use distinct input sets.
 
-# Instrumentation
+## Reproduce the controlled FreeRTOS dataset
 
-* [Virtuals and modifiers](instrumentation/virtuals-and-modifiers.md)
-* [RTOS introspection](instrumentation/introspection.md)
-* [Tracing, watches, and sanitizers](instrumentation/tracing-and-sanitizers.md)
+The in-tree dataset is **five designed workloads built on FreeRTOS**, not five independent production firmware applications: `compute` (packet processing), `fwbench` (protocol and queues), `kernbench` (kernel services), `libbench` (C-library operations), and `algobench` (compute kernels). All run as `-O0` Cortex-M3 MPS2 guests with three training, three held-out and three final inputs each.
 
-# Peripheral models
+The host must be x86-64 Ubuntu, permit `setarch x86_64 -R`, and provide stock `qemu-system-arm`, an Arm GNU toolchain, and the pinned QEMU/FirmBOLT build dependencies. Run from the FastDyn source root:
 
-* [Choose a device model](devices/device-models.md)
-* [Write a device model](devices/writing-a-model.md)
-* [Hardware and trace replay](devices/hardware-and-traces.md)
+```bash
+git checkout --detach 5f2ed3359486c83cf1767c4bd308af2dd3595d21
+git submodule update --init third_party/common/qemu third_party/firmbolt
+source ./setup.sh --build-qemu --qemu-root third_party/common/qemu
+python3.12 -m venv scopt-env
+scopt-env/bin/pip install -e 'tools/scopt[test]'
+export PATH="$PWD/scopt-env/bin:$PATH"
 
-# Physical and distributed simulation
+# Build the pinned standalone FirmBOLT llvm-bolt using its README first.
+export TREBUCHET_WORK="$HOME/trebuchet-work"
+tools/trebuchet/trebuchet.sh fixture dataset
+```
 
-* [Physics and FMUs](simulation/physics-and-fmu.md)
-* [Flight-controller experiments](simulation/flight-controllers.md)
-* [World models and physical pins](simulation/world-models.md)
-* [Multiple firmwares and campaigns](simulation/multiple-firmwares.md)
-* [INAV and PX4 branch previews](simulation/branch-previews.md)
+The commands above **do not build llvm-bolt**. Follow the [standalone FirmBOLT source](https://github.com/boardrunner2049/firmbolt/tree/6f7a533741b8ec21a1460b20b6fa3faf73bf0e07) to build and qualify it before running Trebuchet. The driver defaults to `third_party/firmbolt/third_party/preflight/llvm-build/bin/llvm-bolt`, overridable with `FIRMBOLT_BOLT`. It fetches pinned FreeRTOS inputs and generates a separate work directory. Choose `TREBUCHET_CPUS` only for CPUs genuinely available for isolated measurements.
 
-# Analysis and experiments
+To run just the protocol category:
 
-* [Debugging and observability](analysis/debugging-and-observability.md)
-* [Fuzzing](analysis/fuzzing.md)
-* [Measure performance](analysis/performance.md)
-* [Testing and reproducibility](analysis/testing-and-reproducibility.md)
+```bash
+TREBUCHET_WORKLOAD=fwbench tools/trebuchet/trebuchet.sh fixture all
+```
 
-# Extend FastDyn
+The stages build the `-O0` firmware, profile FirmBOLT on training inputs, generate an ELF and fresh FastDyn configuration, capture/import/profile warm translations, build candidate host caches, select and confirm them on held-out inputs, and score final inputs. Read the [driver](https://github.com/boardrunner2049/FastDyn/blob/5f2ed3359486c83cf1767c4bd308af2dd3595d21/tools/trebuchet/trebuchet.sh) and [full setup](https://github.com/boardrunner2049/FastDyn/blob/5f2ed3359486c83cf1767c4bd308af2dd3595d21/tools/trebuchet/README.md). These commands were inspected for this book, **not executed**.
 
-* [The Python API](extending/python-api.md)
-* [Write a virtual or run plugin](extending/virtual-plugins.md)
-* [Shared host analysis](extending/host-analysis.md)
+## Source-reported measurements
 
-# Advanced
+The [22 November dataset record](https://github.com/boardrunner2049/FastDyn/blob/5f2ed3359486c83cf1767c4bd308af2dd3595d21/tools/trebuchet/README.md) reports **840 checked timed launches**, 24 scored blocks per category. Geometric-mean guest-window speedups: FirmBOLT vs FastDyn `-O0`, **1.217×**; warm-cache step, **1.032×**; selected scopt step, **1.092×**; full pipeline vs unoptimized FastDyn, **1.373×**; full pipeline vs stock QEMU, **1.106×**. These are controlled FreeRTOS dataset results, not a claim for arbitrary firmware.
 
-* [Supercache](advanced/supercache.md)
-* [Supercache optimizer](advanced/supercache-optimizer.md)
-* [FirmBOLT](advanced/firmbolt.md)
-* [Inline device modeling](advanced/inline-device-modeling.md)
-  * [Automatic MMIO optimization](designs/automatic-mmio.md)
-* [Hot-path optimizations](advanced/runtime-fast-paths.md)
-* [JIT patcher](advanced/jit-patcher.md)
-  * [Translation insertion design](designs/translation-insertion.md)
-* [FastDyn as a secondary simulator](advanced/fastdyn-as-secondary.md)
-* [Tempo](advanced/tempo.md)
+Whole-process geometric means differ: **1.295×** against unoptimized FastDyn but **0.913× against stock QEMU** (a slowdown). `kernbench` falls back to ordinary warm caching when no scopt candidate passes confirmation. Some categories regress against stock QEMU even when the guest window improves. Do not treat guest-only speedups as host-process performance.
 
-# Reference
+## Separate real-firmware PX4 experiment
 
-* [Command-line reference](reference/cli.md)
-* [Configuration reference](reference/configuration.md)
-* [Plugin and callback catalog](reference/plugin-catalog.md)
-* [Capability status](reference/status.md)
-* [Glossary](reference/glossary.md)
-* [Source map](reference/source-map.md)
+A [PX4 FMUv6C v1.17.0 mission campaign](https://github.com/boardrunner2049/FastDyn/tree/5f2ed3359486c83cf1767c4bd308af2dd3595d21/tools/trebuchet/experiments/px4_memset_layout) exercises the actual ARM/NuttX firmware, FMI3 plant, mission upload, flight and landing. Its scoped guest-side FirmBOLT `memset` relocation/reordering experiment passed **12 scored missions** but measured **0.973×** median speedup (slower), bootstrap 95% interval **0.958–1.017×**. A broader rewrite was rejected by PC-relative-reference and flash-layout gates.
 
-# Maintain this book
+The host optimization is **not yet a valid timing result**. After fixing profile-phase admission, its PX4 layout passes produced nonidentity artifacts with changed units and passed static V1–V8 checks. The preserved warm replays nevertheless appended **7,280** and **7,537** translations. Without independently sealed zero-append replay, there is no defensible PX4 host or combined speedup. See the [negative-result record](https://github.com/boardrunner2049/FastDyn/blob/5f2ed3359486c83cf1767c4bd308af2dd3595d21/tools/trebuchet/experiments/px4_memset_layout/RESULTS.md) and [continuation evidence](https://github.com/boardrunner2049/FastDyn/blob/5f2ed3359486c83cf1767c4bd308af2dd3595d21/tools/trebuchet/experiments/px4_memset_layout/HOST-CONTINUATION.md). The scoped `memset` placement policy should remain disabled.
 
-* [Publish and maintain](maintainers/publishing.md)
-* [Contribute](maintainers/contributing.md)
+## Candidate recipes and current limits
+
+Main includes [parameterized candidate recipes](https://github.com/boardrunner2049/FastDyn/blob/5f2ed3359486c83cf1767c4bd308af2dd3595d21/tools/trebuchet/lib/candidates.md) that allow variants of the same stage to have distinct pass parameters, identities and output snapshots. They can compose eligible native, SFB and B3 stages. Declaring a candidate is not proof that it is correct or faster; freeze the application, incumbent, useful work and measurement budget before comparing it.
+
+An [optional QEMU direct-slot index overlay](https://github.com/boardrunner2049/FastDyn/blob/5f2ed3359486c83cf1767c4bd308af2dd3595d21/tools/scopt/docs/direct-slot-index.md) avoids linear scans of links while retaining runtime arm/invalidation checks. Its focused tests do not establish real-application performance. The source-reported PX4 profile-phase correction likewise establishes pass activation, not a sealed runtime improvement.
+
+## Source guide
+
+- [Trebuchet implementation and tests](https://github.com/boardrunner2049/FastDyn/tree/5f2ed3359486c83cf1767c4bd308af2dd3595d21/tools/trebuchet)
+- [Current scopt README and prerequisites](https://github.com/boardrunner2049/FastDyn/blob/5f2ed3359486c83cf1767c4bd308af2dd3595d21/tools/scopt/README.md)
+- [Current QEMU binding documentation](https://github.com/boardrunner2049/FastDyn/blob/5f2ed3359486c83cf1767c4bd308af2dd3595d21/tools/scopt/docs/qemu.md)
