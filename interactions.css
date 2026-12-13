@@ -178,7 +178,6 @@ dialog::backdrop { background: #02080ed9; backdrop-filter: blur(12px); }
   html { scroll-padding-top: 5rem; }
 }
 
-/* Keep the photograph and its lettering dark in both color schemes. */
 :root[data-theme="light"] {
   color-scheme: light;
   --paper: #f8fbfd;
@@ -190,7 +189,6 @@ dialog::backdrop { background: #02080ed9; backdrop-filter: blur(12px); }
   --line: #c0d3de;
   --white: #fff;
 }
-[data-theme="light"] .hero { --accent: #48dfef; --ink: #eef4f8; background: #070b12; color: var(--ink); }
 [data-theme="light"] :is(.platform-section,.start-section,.resource:hover) { background: #eaf3f7; }
 [data-theme="light"] :is(.resource,.closing,.film-chapters button:hover,.film-chapters button[aria-current]) { background: white; }
 [data-theme="light"] :is(.site-header nav a,.footer-inner nav a,.capability > a,.film-caption a,.film-chapters button,.article-content p) { color: var(--ink); }
