@@ -88,7 +88,15 @@ h2 { margin-bottom: 0; font-size: clamp(2.5rem, 4.1vw, 4.1rem); line-height: 1.1
 .section-summary p:last-child { margin-bottom: 0; }
 .film-meta { display: inline-flex; flex-wrap: wrap; gap: .65rem; color: #c1d2de; font-size: .875rem; }
 .film-meta > span { color: #587283; }
-.film-player { background: #000; border: 1px solid #355464; box-shadow: 0 22px 70px rgba(0,0,0,.22); }
+.film-player {
+  /* Fit the 16:9 player and its controls even in landscape. */
+  max-width: calc((100vh - 4rem) * 16 / 9);
+  max-width: calc((100svh - 4rem) * 16 / 9);
+  margin-inline: auto;
+  background: #000;
+  border: 1px solid #355464;
+  box-shadow: 0 22px 70px rgba(0,0,0,.22);
+}
 .film-player video { display: block; width: 100%; height: auto; aspect-ratio: 16/9; background: #000; }
 .film-caption { display: flex; align-items: start; justify-content: space-between; gap: 2rem; margin-top: 1.1rem; font-size: .875rem; }
 .film-caption p { max-width: 51rem; margin: 0; color: var(--muted); }
