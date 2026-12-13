@@ -13,6 +13,32 @@
   let activeIndex = -1;
   let pendingStart = null;
 
+  function syncMedia() {
+    const suffix = document.documentElement.dataset.theme === 'light' ? '-light' : '';
+    const url = './assets/boardrunner-film' + suffix + '.mp4';
+    const source = player.querySelector('source');
+    if (source.getAttribute('src') === url) return;
+
+    const resume = !player.paused;
+    const rate = player.playbackRate;
+    const position = pendingStart ?? player.currentTime;
+    pendingStart = position > 0 ? position : null;
+    player.poster = './assets/boardrunner-poster' + suffix + '.jpg';
+    source.src = url;
+    caption.querySelector('a').href = url;
+    player.querySelector('a').href = url;
+    player.preload = pendingStart === null ? 'none' : 'metadata';
+    player.load();
+    player.playbackRate = rate;
+    if (resume) player.play().catch(() => {
+      status.textContent = 'Press Play to resume the film.';
+    });
+  }
+  syncMedia();
+  new MutationObserver(syncMedia).observe(document.documentElement, {
+    attributes: true, attributeFilter: ['data-theme']
+  });
+
   function syncChapter() {
     let index = 0;
     for (let i = 0; i < chapters.length; i++) {
@@ -112,11 +138,6 @@
 
   const motion = matchMedia('(prefers-reduced-motion: no-preference)');
   const hero = document.querySelector('.hero');
-  const art = hero.querySelector('.hero-art');
-  const image = new Image();
-  image.onload = image.onerror = () => art.classList.remove('loading');
-  art.classList.add('loading');
-  image.src = './assets/boardrunner-hero.png';
   const observer = new IntersectionObserver(entries => {
     for (const entry of entries) {
       if (entry.isIntersecting) {

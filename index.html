@@ -15,7 +15,6 @@
   <title>BoardRunner | Make the next test count.</title>
   <link rel="canonical" href="https://boardrunner2049.github.io/">
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="./assets/boardrunner-hero.png" as="image" fetchpriority="high">
   <link rel="stylesheet" href="./site-theme.css">
   <link rel="stylesheet" href="./homepage.css">
   <script src="./homepage.js" defer></script>
@@ -38,16 +37,7 @@
   </header>
   <main id="main">
     <section class="hero" id="top" aria-labelledby="hero-title">
-      <div class="hero-art" aria-hidden="true">
-        <svg viewBox="0 0 540 480" class="signals" fill="none" stroke="currentColor">
-          <g id="traces"><path d="M540 85H390L304 171H192L128 235H0"/><path d="M540 105H400L314 191H230L130 291H55"/><path d="M540 402H432L366 336V230L484 112V0"/><path d="M185 480V391L268 308H332"/></g>
-          <use href="#traces"/>
-          <g class="particles" stroke-linecap="round" stroke-width="2.5">
-            <path d="M330 93h.1M460 40h.1M110 285h.1M283 186h.1M500 300h.1M193 349h.1M320 307h.1M83 180h.1M127 396h.1M408 235h.1M515 82h.1M406 415h.1"/>
-          </g>
-          <g fill="currentColor"><circle cx="128" cy="235" r="3"/><circle cx="366" cy="336" r="4"/><circle cx="268" cy="308" r="3"/><circle cx="390" cy="85" r="4"/></g>
-        </svg>
-      </div>
+      <div class="hero-art" aria-hidden="true"></div>
       <div class="wrap hero-inner">
         <div class="hero-copy">
           <p class="eyebrow">The BoardRunner ecosystem</p>
@@ -71,7 +61,7 @@
           <div class="section-summary"><p>From a firmware instruction to its physical consequences. A look at the tools, the connections, and the experiments they make possible.</p><span class="film-meta">1:37 <span aria-hidden="true">/</span> 1080p <span aria-hidden="true">/</span> English captions</span></div>
         </div>
         <div class="film-player">
-          <video id="boardrunner-film" controls playsinline preload="metadata" poster="./assets/boardrunner-poster.jpg" aria-label="BoardRunner ecosystem film" aria-describedby="film-description" tabindex="0">
+          <video id="boardrunner-film" controls playsinline preload="none" poster="./assets/boardrunner-poster.jpg" aria-label="BoardRunner ecosystem film" aria-describedby="film-description" tabindex="0">
             <source src="./assets/boardrunner-film.mp4" type="video/mp4">
             <track kind="captions" src="./assets/boardrunner-film.vtt" srclang="en" label="English">
             Your browser does not support embedded video. <a href="./assets/boardrunner-film.mp4">Watch the BoardRunner film.</a>
