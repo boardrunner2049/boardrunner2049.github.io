@@ -27,11 +27,12 @@ mdbook build fastdyn
 
 rm -rf -- "$repo_root/_site"
 mkdir -p _site
-cp index.html styles.css homepage.css homepage.js site-theme.css favicon.svg _site/
+cp interactions.css navigation.js index.html styles.css homepage.css homepage.js site-theme.css favicon.svg _site/
 cp -R assets _site/assets
 cp -R blog _site/blog
 cp -R fastdyn/book _site/fastdyn
 touch _site/.nojekyll
 
+python3 scripts/chapters.py
 python3 scripts/check-site.py
 printf '\nSite ready in _site/. Preview: python3 -m http.server 8000 --directory _site\n'
