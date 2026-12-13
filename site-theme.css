@@ -1,21 +1,44 @@
-/* Shared BoardRunner palette and type. Used by the website and the book. */
+/* Shared BoardRunner palette and locally served type. */
+@font-face {
+  font-family: "Open Sans";
+  src: url("/assets/fonts/OpenSans-Regular.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Open Sans";
+  src: url("/assets/fonts/OpenSans-Semibold.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Open Sans";
+  src: url("/assets/fonts/OpenSans-Bold.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
 :root {
-  --paper: #f4f1e9;
-  --paper-deep: #ece8dd;
-  --ink: #252824;
-  --muted: #60645d;
-  --line: #c8c6ba;
-  --accent: #a6492d;
-  --accent-dark: #87391f;
-  --white: #fbfaf5;
-  --code-bg: #282b27;
-  --code-fg: #f3f0e6;
-  --code-line: #5d6158;
-  --code-muted: #b9bdb3;
-  --code-accent: #efb39a;
-  --code-string: #c7d4b0;
-  --code-number: #e8c789;
-  --font-body: "Trebuchet MS", Arial, sans-serif;
-  --font-heading: Georgia, "Times New Roman", serif;
+  color-scheme: dark;
+  --paper: #070b12;
+  --paper-deep: #0d1723;
+  --ink: #eef4f8;
+  --muted: #9baebb;
+  --line: #263746;
+  --accent: #48dfef;
+  --accent-dark: #8aeef6;
+  --white: #101c29;
+  --code-bg: #09121e;
+  --code-fg: #e2edf5;
+  --code-line: #263746;
+  --code-muted: #9baebb;
+  --code-accent: #48dfef;
+  --code-string: #90d8b5;
+  --code-number: #b9c8ff;
+  --font-body: "Open Sans", Arial, sans-serif;
+  --font-heading: "Open Sans", Arial, sans-serif;
   --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
 }

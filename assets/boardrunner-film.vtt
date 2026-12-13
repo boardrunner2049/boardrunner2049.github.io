@@ -1,0 +1,109 @@
+WEBVTT
+
+1
+00:00:00.300 --> 00:00:03.140
+BoardRunner connects firmware, hardware,
+
+2
+00:00:03.140 --> 00:00:05.550
+and physics in one ecosystem.
+
+3
+00:00:06.300 --> 00:00:07.615
+Start with FastDyn.
+
+4
+00:00:07.615 --> 00:00:11.004
+Run real firmware with modeled peripherals and
+physics,
+
+5
+00:00:11.004 --> 00:00:15.234
+and accelerate key analysis operations by orders
+of magnitude.
+
+6
+00:00:16.300 --> 00:00:19.866
+Turn hardware observations into reusable models.
+
+7
+00:00:19.866 --> 00:00:24.060
+Run repeatable tests with less dependence on the
+board.
+
+8
+00:00:25.300 --> 00:00:28.222
+With Compose, build the vehicle you need.
+
+9
+00:00:28.222 --> 00:00:31.188
+Change a component, explore its behavior,
+
+10
+00:00:31.188 --> 00:00:33.813
+and test your ideas before you build.
+
+11
+00:00:37.300 --> 00:00:40.854
+Tempo syncs FastDyn instances in shared
+simulated time,
+
+12
+00:00:40.854 --> 00:00:43.839
+allowing you to analyze systems on a chip
+
+13
+00:00:43.839 --> 00:00:46.071
+and their connected components.
+
+14
+00:00:47.300 --> 00:00:49.357
+Push beyond routine tests.
+
+15
+00:00:49.357 --> 00:00:53.681
+With OptiFuzz, find the conditions that cross
+your limits.
+
+16
+00:00:55.300 --> 00:00:59.781
+Make the most of every run. FirmBOLT optimizes
+the firmware binary.
+
+17
+00:00:59.781 --> 00:01:03.458
+Trebuchet coordinates firmware and emulator
+optimizations,
+
+18
+00:01:03.458 --> 00:01:08.116
+helping you measure improvements and get more
+work from every experiment.
+
+19
+00:01:10.300 --> 00:01:14.562
+Across the BoardRunner ecosystem, bring these
+capabilities together
+
+20
+00:01:14.562 --> 00:01:20.180
+to run parallel experiments, investigate
+failures, and compare recovery strategies.
+
+21
+00:01:20.180 --> 00:01:25.588
+Build evidence your team can use to decide what
+to change, and what to test next.
+
+22
+00:01:28.300 --> 00:01:32.499
+BoardRunner. Firmware, physics, and evidence,
+connected.
+
+23
+00:01:32.499 --> 00:01:34.376
+Find the failure earlier.
+
+24
+00:01:34.376 --> 00:01:36.180
+Make the next test count.
