@@ -13,8 +13,8 @@ create-missing = false
 command = "mdbook-mermaid"
 
 [output.html]
-default-theme = "light"
-preferred-dark-theme = "light"
+default-theme = "navy"
+preferred-dark-theme = "navy"
 smart-punctuation = false
 site-url = "/fastdyn/"
 git-repository-url = "https://github.com/boardrunner2049/boardrunner2049.github.io"

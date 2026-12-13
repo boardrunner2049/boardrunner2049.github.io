@@ -3,112 +3,129 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light">
-  <meta name="theme-color" content="#f4f1e9">
-  <meta name="description" content="BoardRunner is a research and engineering effort focused on firmware rehosting, virtual I/O, and cyber-physical systems simulation.">
-  <title>BoardRunner — Firmware Rehosting and Cyber-Physical Simulation</title>
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#070b12">
+  <meta name="description" content="BoardRunner connects real firmware, hardware models, and physics. Explore FastDyn, Compose, Tempo, OptiFuzz, and measured optimization. Make the next test count.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="BoardRunner | Make the next test count.">
+  <meta property="og:description" content="Firmware. Physics. Evidence. Connected capabilities for repeatable experiments.">
+  <meta property="og:url" content="https://boardrunner2049.github.io/">
+  <meta property="og:image" content="https://boardrunner2049.github.io/assets/boardrunner-poster.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>BoardRunner | Make the next test count.</title>
+  <link rel="canonical" href="https://boardrunner2049.github.io/">
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./styles.css">
+  <link rel="preload" href="./assets/boardrunner-hero.png" as="image" fetchpriority="high">
+  <link rel="stylesheet" href="./site-theme.css">
+  <link rel="stylesheet" href="./homepage.css">
+  <script src="./homepage.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="wordmark" href="#top" aria-label="BoardRunner, back to top"><span class="wordmark-mark" aria-hidden="true">B<span>R</span></span><span>BoardRunner</span></a>
-      <nav aria-label="Main navigation"><a href="#interaction">The interaction</a><a href="#system">The system</a><a href="#start">Get started</a><a class="book-tab" href="./fastdyn/">FastDyn Book</a><a href="./blog/">Blog</a></nav>
-      <a class="header-github" href="https://github.com/boardrunner2049">GitHub <span aria-hidden="true">↗</span></a>
+      <a class="wordmark" href="#top" aria-label="BoardRunner home">BoardRunner<span aria-hidden="true">.</span></a>
+      <nav aria-label="Main navigation">
+        <a href="#system">Platform</a>
+        <a href="#film">Film</a>
+        <a href="./fastdyn/">FastDyn Book</a>
+        <a href="./blog/">Field notes</a>
+      </nav>
+      <a class="header-github" href="https://github.com/boardrunner2049">GitHub </a>
     </div>
   </header>
   <main id="main">
-    <section class="hero wrap" id="top" aria-labelledby="hero-title">
-      <div class="hero-kicker"><span class="line-dot" aria-hidden="true"></span> Research &amp; engineering / embedded systems</div>
-      <div class="hero-grid">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero-art" aria-hidden="true"></div>
+      <div class="wrap hero-inner">
         <div class="hero-copy">
-          <h1 id="hero-title">Board<span>Runner</span><small>Firmware Rehosting and<br>Cyber-Physical Simulation</small></h1>
-          <p class="lead">Firmware expects a board around it. Rehosting runs that firmware away from its original hardware, so peripheral behavior and the surrounding environment must be represented too.</p>
-          <p class="hero-secondary">BoardRunner brings together work on execution, device models, virtual I/O, and physical hardware access to make those interactions available for study.</p>
-          <div class="hero-actions"><a class="primary-link" href="#interaction">Explore the system <span aria-hidden="true">↘</span></a><a href="https://github.com/boardrunner2049">Browse code <span aria-hidden="true">↗</span></a><a href="https://discord.gg/7ehaCVEpyX">Join Discord <span aria-hidden="true">↗</span></a></div>
-        </div>
-        <div class="hero-figure" role="img" aria-label="Conceptual map: firmware interacts with a peripheral model, which exchanges data with a device or host through virtual I/O.">
-          <div class="figure-index">FIG. 01 <span>THE REHOSTING BOUNDARY</span></div>
-          <div class="hero-schema">
-            <div class="schema-entry"><span class="schema-num">01 / EXECUTION</span><strong>Firmware</strong><span>reads &amp; writes registers</span></div>
-            <div class="schema-connector"><span>guest / host boundary</span></div>
-            <div class="schema-entry"><span class="schema-num">02 / EMULATION</span><strong>Peripheral model</strong><span>interprets device behavior</span></div>
-            <div class="schema-connector accent"><span>virtual I/O boundary</span></div>
-            <div class="schema-entry"><span class="schema-num">03 / ENVIRONMENT</span><strong>Device or host</strong><span>returns input, receives output</span></div>
-          </div>
-          <p class="figure-caption">A conceptual map of the problem space. Individual workflows can use different components.</p>
-        </div>
-      </div>
-      <div class="hero-footer"><span>FIELD NOTES / 001</span><span>MODELS · INTERFACES · PHYSICAL SYSTEMS</span></div>
-    </section>
-    <section class="section interaction" id="interaction" aria-labelledby="interaction-title">
-      <div class="wrap">
-        <div class="section-head"><span class="eyebrow">01 / AN INTERACTION</span><p>What has to cross the boundary?</p></div>
-        <div class="section-intro"><h2 id="interaction-title">A sensor read, unpacked.</h2><p>Consider firmware requesting an I²C sensor register. The firmware sees its controller. A controller model can pass the transaction through LibVIO’s I²C bus to a pluggable sensor model, then return the response to the firmware.</p></div>
-        <figure class="interaction-figure">
-          <div class="figure-topline"><span>CONCEPTUAL EXAMPLE</span><span>Based on LibVIO’s documented I²C interfaces</span></div>
-          <p class="flow-mobile-key">Request: firmware → controller → LibVIO → sensor<br>Response: sensor → LibVIO → controller → firmware</p>
-          <div class="flow" role="img" aria-label="Conceptual I2C read: firmware requests register 0xD0; an I2C controller model passes bus operations through LibVIO to an example sensor model at address 0x76; the example model returns chip ID 0x60; the controller makes the result available to firmware.">
-            <div class="flow-node flow-firmware"><span class="node-number">01 / GUEST</span><strong>Firmware</strong><p>Requests register <code>0xD0</code> through its I²C controller.</p><span class="node-foot">MMIO-facing side</span></div>
-            <div class="flow-arrow"><span>request →</span><i aria-hidden="true"></i><span>← response</span></div>
-            <div class="flow-node"><span class="node-number">02 / PERIPHERAL MODEL</span><strong>I²C controller</strong><p>Turns register activity into bus operations and presents the result back to firmware.</p><span class="node-foot">Model logic</span></div>
-            <div class="flow-arrow"><span>send / recv →</span><i aria-hidden="true"></i><span>← byte</span></div>
-            <div class="flow-node flow-vio"><span class="node-number">03 / VIRTUAL I/O</span><strong>LibVIO bus</strong><p>Routes the I²C transaction to the configured slave at <code>0x76</code>.</p><span class="node-foot"><code>api_i2c_*</code></span></div>
-            <div class="flow-arrow"><span>transaction →</span><i aria-hidden="true"></i><span>← <code>0x60</code></span></div>
-            <div class="flow-node"><span class="node-number">04 / DEVICE MODEL</span><strong>Sensor model</strong><p>The API guide’s example slave returns chip ID <code>0x60</code> for register <code>0xD0</code>.</p><span class="node-foot">Pluggable <code>.so</code></span></div>
-          </div>
-          <figcaption>Illustrative path assembled from LibVIO’s <a href="https://github.com/boardrunner2049/LibVIO/blob/main/docs/API.md">API guide</a>. It is not a captured firmware run. The guide documents the bus calls, slave interface, and example register value.</figcaption>
-        </figure>
-        <div class="aside-note"><span aria-hidden="true">↳</span><p><strong>Virtual I/O</strong> is the interface that lets emulated peripherals exchange data with host resources or other models. LibVIO documents pseudo-terminals, files, networking, signals, DMA, ADC, and SPI/I²C buses; a workflow uses the interfaces it needs.</p></div>
-      </div>
-    </section>
-    <section class="section system" id="system" aria-labelledby="system-title">
-      <div class="wrap">
-        <div class="section-head"><span class="eyebrow">02 / SYSTEM ORGANIZATION</span><p>Which piece does what?</p></div>
-        <div class="system-layout">
-          <div class="system-heading"><h2 id="system-title">One research direction.<br><em>Several working surfaces.</em></h2><p>FastDyn brings firmware execution, runtime instrumentation, peripheral models, and physical simulation into configurable experiments. The handbook explains those workflows and the supporting libraries in the BoardRunner ecosystem.</p></div>
-          <div class="component-list">
-            <article class="component"><div class="component-id">01 <span>/ SYSTEM</span></div><div><h3>BoardRunner</h3><p>The broader firmware rehosting system. Follow the repository for public system code and project updates.</p><span class="availability">Public repository currently empty</span></div><a href="https://github.com/boardrunner2049/BoardRunner" aria-label="BoardRunner repository">Repository ↗</a></article>
-            <article class="component"><div class="component-id">02 <span>/ EXECUTION</span></div><div><h3>FastDyn</h3><p>Configure firmware experiments, observe and modify execution, and connect device and physics models. Start with the <a href="./fastdyn/">FastDyn Book</a>.</p><span class="availability available">Public source, examples, and handbook</span></div><a href="https://github.com/boardrunner2049/FastDyn" aria-label="FastDyn repository">Repository ↗</a></article>
-            <article class="component"><div class="component-id">03 <span>/ VIRTUAL I/O</span></div><div><h3>LibVIO</h3><p>Standalone C library for connecting peripheral models to host I/O and to other models. Use its documented APIs when building device models.</p><span class="availability available">Public source and API guide available</span></div><a href="https://github.com/boardrunner2049/LibVIO" aria-label="LibVIO repository">Repository ↗</a></article>
-            <article class="component"><div class="component-id">04 <span>/ HARDWARE</span></div><div><h3>libhw</h3><p>Common hardware access and flash programming interface, with ST-Link, OpenOCD, and mock backends plus Python bindings. Use it for experiments involving physical targets.</p><span class="availability available">Public source and usage guide available</span></div><a href="https://github.com/boardrunner2049/libhw" aria-label="libhw repository">Repository ↗</a></article>
-            <article class="component"><div class="component-id">05 <span>/ EMULATION</span></div><div><h3>QEMU fork</h3><p>The organization’s fork of QEMU. Consult the fork directly for its source and history; this page does not attribute specific project changes to it.</p><span class="availability">Public fork</span></div><a href="https://github.com/boardrunner2049/qemu" aria-label="QEMU fork repository">Repository ↗</a></article>
+          <p class="eyebrow">The BoardRunner ecosystem</p>
+          <h1 id="hero-title">Make the next<br><span>test count.</span></h1>
+          <p class="hero-tagline">Firmware. Physics. Evidence.</p>
+          <p class="hero-description">Connect real firmware, reusable hardware models, and physical simulation. Find the failure earlier. Understand what to test next.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#film" data-play-film><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5 13 8l-9 5.5Z"/></svg>Watch the film <span class="button-duration">1:37</span></a>
+            <a class="button button-secondary" href="#system">Explore the platform </a>
           </div>
         </div>
+        <p class="art-caption">Concept visualization</p>
+        <div class="hero-baseline"><span>Real firmware</span><span>Connected models</span><span>Repeatable experiments</span><a href="#film" aria-label="Scroll to the BoardRunner film">Discover BoardRunner </a></div>
       </div>
     </section>
-    <section class="section evidence" aria-labelledby="evidence-title">
-      <div class="wrap evidence-grid">
-        <div><span class="eyebrow">03 / FROM THE DOCUMENTATION</span><h2 id="evidence-title">An actual model interface.</h2><p>LibVIO’s API guide shows how an I²C bus attaches a slave model. The address and shared-library path are configuration, not proof of a running BoardRunner system.</p><a class="text-link" href="https://github.com/boardrunner2049/LibVIO/blob/main/docs/API.md">Read the LibVIO API guide ↗</a></div>
-        <figure class="code-figure"><div class="code-header"><span>LibVIO / docs/API.md</span><span>DOCUMENTED EXCERPT</span></div><pre><code>{"slaves": [
-  {"device": "bme280",
-   "address": "0x76",
-   "device_scroll": "build/bme280.so",
-   "config": {"chip_id": 96}}
-]}</code></pre><figcaption>Configuration excerpt from the <a href="https://github.com/boardrunner2049/LibVIO/blob/main/docs/API.md">LibVIO API guide</a>. Its accompanying sample slave code initializes register <code>0xD0</code> to <code>0x60</code>. This is documentation, not a measured execution trace.</figcaption></figure>
-      </div>
-    </section>
-    <section class="section start" id="start" aria-labelledby="start-title">
+
+    <section class="section film-section" id="film" aria-labelledby="film-title">
       <div class="wrap">
-        <div class="section-head"><span class="eyebrow">04 / GET STARTED</span><p>Choose the boundary you need to work on.</p></div>
-        <h2 id="start-title">Find your entry point.</h2>
-        <div class="start-list">
-          <article><span class="start-num">A</span><div><h3>Build a device model</h3><p>Start with LibVIO’s API guide and function reference. The library builds independently of FastDyn and QEMU.</p><div class="start-links"><a href="https://github.com/boardrunner2049/LibVIO/blob/main/docs/API.md">API guide ↗</a><a href="https://github.com/boardrunner2049/LibVIO/blob/main/README.md#build">Build instructions ↗</a></div></div><span class="start-tag">VIRTUAL I/O</span></article>
-          <article><span class="start-num">B</span><div><h3>Talk to a physical board</h3><p>Use libhw’s C API or Python bindings for memory access and flash operations through a supported backend.</p><div class="start-links"><a href="https://github.com/boardrunner2049/libhw/blob/main/README.md#building-the-project">Build &amp; usage ↗</a><a href="https://github.com/boardrunner2049/libhw/blob/main/utils/python/README.md">Python guide ↗</a></div></div><span class="start-tag">HARDWARE</span></article>
-          <article><span class="start-num">C</span><div><h3>Run a FastDyn experiment</h3><p>The FastDyn Book takes you from installation and a first firmware run through instrumentation, device models, physics, and extensions.</p><div class="start-links"><a href="./fastdyn/">Read the book →</a><a href="./fastdyn/getting-started/first-run.html">First experiment →</a></div></div><span class="start-tag">FASTDYN</span></article>
+        <div class="section-heading">
+          <div><p class="eyebrow">The film</p><h2 id="film-title">See the ecosystem<br><span>in motion.</span></h2></div>
+          <div class="section-summary"><p>From a firmware instruction to its physical consequences. A look at the tools, the connections, and the experiments they make possible.</p><span class="film-meta">1:37 <span aria-hidden="true">/</span> 1080p <span aria-hidden="true">/</span> English captions</span></div>
+        </div>
+        <div class="film-player">
+          <video id="boardrunner-film" controls playsinline preload="metadata" poster="./assets/boardrunner-poster.jpg" aria-label="BoardRunner ecosystem film" aria-describedby="film-description" tabindex="0">
+            <source src="./assets/boardrunner-film.mp4" type="video/mp4">
+            <track kind="captions" src="./assets/boardrunner-film.vtt" srclang="en" label="English">
+            Your browser does not support embedded video. <a href="./assets/boardrunner-film.mp4">Watch the BoardRunner film.</a>
+          </video>
+        </div>
+        <div class="film-caption"><p id="film-description">The BoardRunner ecosystem, from firmware execution and physical models to failure discovery and measured optimization.</p><a href="./assets/boardrunner-film.mp4" download>Download film </a></div>
+        <div class="chapters-header"><p class="eyebrow">Jump to a chapter</p><span id="current-chapter">01 / The ecosystem</span></div>
+        <nav class="film-chapters" aria-label="Film chapters">
+          <button type="button" data-start="0" data-chapter="The ecosystem" aria-current="true"><time>0:00</time><span>The ecosystem</span></button>
+          <button type="button" data-start="6" data-chapter="FastDyn"><time>0:06</time><span>FastDyn</span></button>
+          <button type="button" data-start="16" data-chapter="Hardware models"><time>0:16</time><span>Hardware models</span></button>
+          <button type="button" data-start="25" data-chapter="Compose"><time>0:25</time><span>Compose</span></button>
+          <button type="button" data-start="37" data-chapter="Tempo"><time>0:37</time><span>Tempo</span></button>
+          <button type="button" data-start="47" data-chapter="OptiFuzz"><time>0:47</time><span>OptiFuzz</span></button>
+          <button type="button" data-start="55" data-chapter="Optimization"><time>0:55</time><span>Optimization</span></button>
+          <button type="button" data-start="70" data-chapter="Applications"><time>1:10</time><span>Applications</span></button>
+          <button type="button" data-start="88" data-chapter="Make the next test count"><time>1:28</time><span>Make the next test count</span></button>
+        </nav>
+        <p id="player-status" class="player-status" role="status"></p>
+        <noscript><p class="noscript-note">Use the video controls to play the film and move between sections.</p></noscript>
+      </div>
+    </section>
+
+    <section class="section platform-section" id="system" aria-labelledby="platform-title">
+      <div class="wrap">
+        <span id="interaction" class="anchor-alias" aria-hidden="true"></span>
+        <div class="section-heading">
+          <div><p class="eyebrow">The platform</p><h2 id="platform-title">Connected capabilities.<br><span>One experiment.</span></h2></div>
+          <div class="section-summary"><p>Build the environment around your firmware. Observe its behavior, change the conditions, and follow the evidence.</p><p class="scope-note">Public tools and research integrations across the BoardRunner ecosystem.</p></div>
+        </div>
+        <div class="capability-grid">
+          <article class="capability"><div class="capability-top"><span class="capability-label">Execute</span></div><h3>FastDyn</h3><p>Run real MCU firmware with modeled peripherals and physical feedback. Inspect execution, change inputs, and repeat experiments to see how firmware and its environment respond together.</p><a href="./fastdyn/getting-started/first-run.html">Run your first experiment </a></article>
+          <article class="capability"><div class="capability-top"><span class="capability-label">Connect</span></div><h3>BoardRunner <span>+ LibVIO</span></h3><p>Capture hardware behavior, learn and check peripheral models, then reuse them in firmware experiments. LibVIO connects those models to buses, signals, DMA, and host I/O.</p><a href="./fastdyn/architecture/ecosystem.html">Explore peripheral models </a></article>
+          <article class="capability"><div class="capability-top"><span class="capability-label">Compose</span></div><h3>Compose</h3><p>Assemble a vehicle from components, choose model fidelity, and inspect physical parameters. Explore how changes affect behavior before you build, using composed Modelica models and configurations.</p><a href="https://github.com/boardrunner2049/Compose/blob/main/README.md">Build a vehicle model </a></article>
+          <article class="capability"><div class="capability-top"><span class="capability-label">Coordinate</span></div><h3>Tempo</h3><p>Study connected systems in shared simulated time. Tempo’s research integration synchronizes multiple FastDyn instances, while its external scheduler controls when participants advance and exchange data.</p><a href="./fastdyn/advanced/tempo.html">Explore the scheduler </a></article>
+          <article class="capability"><div class="capability-top"><span class="capability-label">Challenge</span></div><h3>OptiFuzz</h3><p>Define the behavior you need, then search physical parameters and disturbances for violations. Replay the conditions that cross your limits and inspect the evidence behind each finding.</p><a href="./fastdyn/analysis/fuzzing.html">Explore physical fuzzing </a></article>
+          <article class="capability"><div class="capability-top"><span class="capability-label">Optimize</span></div><h3>FirmBOLT <span>+ Trebuchet</span></h3><p>Optimize firmware with FirmBOLT and cached emulator translations with scopt. Trebuchet coordinates the experiment, validates results, and measures how each stage changes the work completed by your firmware.</p><a href="./fastdyn/advanced/trebuchet.html">Explore measured optimization </a></article>
         </div>
       </div>
     </section>
-    <section class="section home-blog" aria-labelledby="home-blog-title"><div class="wrap">
-      <div class="section-head"><span class="eyebrow">05 / FIELD NOTES</span><p>Writing from the project</p></div>
-      <div class="home-blog-layout"><div><h2 id="home-blog-title">Notes from<br>the boundary.</h2><p>Short technical writing on rehosting, device models, and the interfaces between firmware and its environment.</p><a class="text-link" href="./blog/">All field notes ↗</a></div>
-        <article class="home-blog-post"><div class="post-meta"><span>FIELD NOTE / 001</span><time datetime="2026-10-13">13 OCT 2026</time></div><h3><a href="./blog/virtual-io-at-the-boundary/">What virtual I/O has to carry</a></h3><p>A closer look at the boundary between a peripheral model, LibVIO, and the device or host on the other side.</p><a class="read-link" href="./blog/virtual-io-at-the-boundary/">Read the note <span aria-hidden="true">↗</span></a></article>
+
+    <section class="section workflow-section" aria-labelledby="workflow-title">
+      <div class="wrap workflow-layout">
+        <div class="workflow-heading"><p class="eyebrow">Put it to work</p><h2 id="workflow-title">Turn analysis<br>into <span>decisions.</span></h2><p>Bring the tools together around the question you need to answer.</p><a class="text-link" href="./fastdyn/getting-started/choose-workflow.html">Choose a workflow </a></div>
+        <div class="workflow-list">
+          <a class="workflow" href="./fastdyn/simulation/multiple-firmwares.html"><div><h3>Run parallel experiments.</h3><p>Explore candidate conditions with isolated FastDyn workers. Compare the resulting traces and mission outcomes.</p></div></a>
+          <a class="workflow" href="./fastdyn/analysis/fuzzing.html"><div><h3>Find the failure earlier.</h3><p>State the requirement, vary physical conditions, and replay the cases that violate it. Follow the evidence back into firmware execution.</p></div></a>
+          <a class="workflow" href="./fastdyn/analysis/testing-and-reproducibility.html"><div><h3>Choose the next test.</h3><p>Compare model choices, firmware changes, or recovery strategies under explicit test conditions. Decide what to change and what to test next.</p></div></a>
+        </div>
       </div>
-    </div></section>
-    <section class="community" aria-labelledby="community-title"><div class="wrap community-layout"><div><span class="eyebrow">06 / COMMUNITY</span><h2 id="community-title">Keep the conversation<br>close to the hardware.</h2></div><div><p>Discuss firmware rehosting, device models, virtual I/O, and cyber-physical simulation with researchers and developers working on related problems.</p><a class="community-link" href="https://discord.gg/7ehaCVEpyX">Join the Discord <span aria-hidden="true">↗</span></a></div></div></section>
+    </section>
+
+    <section class="section start-section" id="start" aria-labelledby="start-title">
+      <div class="wrap">
+        <div class="section-heading"><div><p class="eyebrow">Start exploring</p><h2 id="start-title">Your next experiment<br><span>starts here.</span></h2></div><p class="section-summary">Open the handbook, explore the code, or join the people building and testing these systems.</p></div>
+        <div class="resource-grid">
+          <a class="resource" href="./fastdyn/"><span class="resource-type">The handbook</span><h3>FastDyn Book </h3><p>Installation, your first firmware run, models, physics, and extensions.</p></a>
+          <a class="resource" href="https://github.com/boardrunner2049"><span class="resource-type">The source</span><h3>Explore the code </h3><p>Repositories, examples, and the tools behind the BoardRunner ecosystem.</p></a>
+          <a class="resource" href="https://discord.gg/7ehaCVEpyX"><span class="resource-type">The community</span><h3>Join the discussion </h3><p>Talk firmware rehosting, device models, and simulation with the community.</p></a>
+        </div>
+        <a class="field-note" href="./blog/virtual-io-at-the-boundary/"><span class="eyebrow">From the field notes</span><span>What virtual I/O has to carry</span></a>
+      </div>
+    </section>
+    <section class="closing" aria-label="BoardRunner closing statement"><div class="wrap"><p>Firmware. Physics. Evidence.</p><h2>Make the next <span>test count.</span></h2><a href="#film" data-play-film>Watch the film </a></div></section>
   </main>
-  <footer class="site-footer"><div class="wrap footer-inner"><a class="wordmark footer-mark" href="#top"><span class="wordmark-mark" aria-hidden="true">B<span>R</span></span><span>BoardRunner</span></a><p>Firmware, devices, and the world between.</p><div><a href="https://github.com/boardrunner2049">GitHub ↗</a><a href="https://discord.gg/7ehaCVEpyX">Discord ↗</a></div></div></footer>
+  <footer class="site-footer"><div class="wrap footer-inner"><a class="wordmark" href="#top">BoardRunner<span aria-hidden="true">.</span></a><p>Firmware, physics, and evidence, connected.</p><nav aria-label="Footer navigation"><a href="./fastdyn/">Handbook</a><a href="./blog/">Field notes</a><a href="https://github.com/boardrunner2049">GitHub</a></nav></div></footer>
 </body>
 </html>
