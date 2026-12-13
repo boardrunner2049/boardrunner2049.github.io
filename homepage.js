@@ -37,21 +37,21 @@
       });
     }
     player.focus({ preventScroll: true });
+    player.scrollIntoView({ block: 'center' });
     syncChapter();
   }
 
   document.querySelectorAll('[data-play-film]').forEach((link) => {
-    link.addEventListener('click', () => {
+    link.addEventListener('click', (event) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      if (location.hash !== link.hash) history.pushState(null, '', link.hash);
       playFilm(player.ended ? 0 : undefined);
     });
   });
   chapters.forEach((button) => {
     button.addEventListener('click', () => {
       playFilm(Number(button.dataset.start));
-      player.scrollIntoView({
-        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
-        block: 'center'
-      });
     });
   });
   player.addEventListener('loadedmetadata', () => {
