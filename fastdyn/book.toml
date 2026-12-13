@@ -13,7 +13,7 @@ create-missing = false
 command = "mdbook-mermaid"
 
 [output.html]
-default-theme = "navy"
+default-theme = "light"
 preferred-dark-theme = "navy"
 smart-punctuation = false
 site-url = "/fastdyn/"

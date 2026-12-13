@@ -20,9 +20,18 @@
         <svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
         <kbd>${/Mac/.test(navigator.platform) ? '⌘ K' : 'Ctrl K'}</kbd>
       </button>
-      <button id="theme"><svg viewBox="0 0 24 24">
-        <circle cx="12" cy="12" r="4"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/>
-      </svg></button>
+      <label class="appearance" title="Appearance">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path class="system" d="M2 4h20v13H2zM12 17v4m-5 0h10"/>
+          <g class="light"><circle cx="12" cy="12" r="4"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></g>
+          <path class="dark" d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/>
+        </svg>
+        <select id="theme" aria-label="Appearance">
+          <option value="system">System</option>
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+      </label>
     </div>`);
   document.body.insertAdjacentHTML('beforeend', `
     <div class="reading" aria-hidden="true"></div>
@@ -31,19 +40,7 @@
       <button aria-label="Close search">×</button></form>
       <div class="results"></div>
     </dialog>`);
-  const theme = document.querySelector('#theme');
-  function syncTheme() {
-    const light = root.dataset.theme === 'light';
-    theme.title = light ? 'Switch to dark mode' : 'Switch to light mode';
-    theme.setAttribute('aria-label', theme.title);
-    document.querySelector('meta[name="theme-color"]').content = light ? '#f8fbfd' : '#070b12';
-  }
-  syncTheme();
-  theme.onclick = () => {
-    root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
-    try { localStorage.setItem('theme', root.dataset.theme); } catch {}
-    syncTheme();
-  };
+  document.getElementById('theme').value = root.dataset.appearance;
 
   const palette = document.querySelector('#palette');
   const input = palette.querySelector('input');

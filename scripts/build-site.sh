@@ -27,7 +27,7 @@ mdbook build fastdyn
 
 rm -rf -- "$repo_root/_site"
 mkdir -p _site
-cp interactions.css navigation.js index.html styles.css homepage.css homepage.js site-theme.css favicon.svg _site/
+cp appearance.js interactions.css navigation.js index.html styles.css homepage.css homepage.js site-theme.css favicon.svg _site/
 cp -R assets _site/assets
 cp -R blog _site/blog
 cp -R fastdyn/book _site/fastdyn

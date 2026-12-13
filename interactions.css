@@ -42,6 +42,14 @@ html:has(dialog[open]) { overflow: hidden; }
 .tools button:hover, dialog form button:hover, .up:hover { color: var(--accent); }
 .tools svg { width: 19px; height: 19px; stroke: currentColor; stroke-width: 1.7; fill: none; }
 #search { width: auto; border: 1px solid var(--line); padding: 0 .65rem; border-radius: 8px; }
+.appearance { position: relative; display: grid; place-items: center; width: 38px; height: 38px; }
+.appearance svg > * { display: none; }
+[data-appearance="system"] .appearance .system,
+[data-appearance="light"] .appearance .light,
+[data-appearance="dark"] .appearance .dark { display: inline; }
+.appearance:hover { color: var(--accent); }
+.appearance:focus-within { outline: 2px solid var(--accent); border-radius: 6px; }
+#theme { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
 kbd { font: .78rem var(--font-mono); color: var(--muted); }
 .copy { width: 1.4em; height: 1.4em; font: 500 1.1rem var(--font-mono); color: var(--accent); opacity: 0; vertical-align: middle; }
 :is(h1,h2):hover .copy, .copy:focus-visible { opacity: 1; }
